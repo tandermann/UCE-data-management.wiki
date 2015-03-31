@@ -1,4 +1,4 @@
-# How to prepare and analyze UCE data - from raw data to ML tree
+# How to prepare and analyze UCE data - from raw data to phylogenetic inference
 Author: Tobias Hofmann
 
 _The following steps are a documentation of the workflow for the processing and analysis of a UCE dataset, using the phyluce software package for data preparation and MPEST for species tree inference. The examples of the commands/outputs/config-files are case specific and have to be altered accordingly if used for a different dataset._  
