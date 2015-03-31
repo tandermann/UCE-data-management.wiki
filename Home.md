@@ -334,3 +334,9 @@ We can now use a for loop to run each control file separately in mpest:
   
 The resulting 1000 trees can be loaded in treeannotator and joined into one consensus tree, with the bootstrap support as node-labels.
 
+###Analysing UCE data with MrBayes
+In order to run your UCE data set in a Bayesian framework (in this case with MrBayes) you will need to format your UCE-alignments specifically for MrBayes. For this you need to use the program format_nexus_files_for_mrbayes.py which is part of the phyluce package. Unfortunately this script has an error in it's current version (I contacted the developers about it, it will soon be fixed). To still get it to run you need to edit the script yourself (no worries it is not too difficult, just follow the instructions).  
+First you need to copy the script format_nexus_files_for_mrbayes.py to your home directory to be able to edit it (you find the script in /usr/local/anaconda/bin/format_nexus_files_for_mrbayes.py , otherwise search for it with `$ which format_nexus_files_for_mrbayes.py`). In the beginning of the script find in the "def get_args" block the first line saying "parser.add_argument". In the line underneath (that is line 28) change "--alignment" with "--aligns". Then save the edited script in your local folder, containing your output_models.txt file from the cloudforest output (see above) and a folder containing your nexus alignments. Make sure your nexus files end with .nex instead of .nexus (in case you need to change the file ending use the replace function ($ replace .nexus .nex *.nexus). Then launch the command below: 
+`$ ./format_nexus_files_for_mrbayes.py --aligns ./nexus_alignments/ --models ./output_models.txt --output ./mrbayes.nexus --interleave --unlink`  
+The output file mrbayes.nex can now be used in MrBayes.
+
