@@ -18,7 +18,7 @@ This command counts the lines in each fastq file:
 To work with the outcome, you can print the results into a textfile (command from above > textfile.txt). Now import your file into excel to edit it in table format. Each read occupies 4 lines in the fastq file so the resulting number from the above command has to be divided by 4 to get the number of reads for each file.
 
 ## 2. Adapter and quality trimming
-The following steps are based on the instructions from https://github.com/faircloth-lab/phyluce/blob/master/docs/quality-control.rst and modified to work on the Albiorix cluster.
+The following steps are based on the instructions from https://github.com/faircloth-lab/phyluce/blob/master/docs/quality-control.rst and modified to work on the Albiorix cluster (local cluster in Gothenburg, Sweden). If you are using this software on a different cluster or your own computer the workflow will be the same, you might just have to alter the installation-paths of specific programs in some of the commands.
 
 First create a config file (your-illumiprocessor.conf):  
   
