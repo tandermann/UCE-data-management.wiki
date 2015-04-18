@@ -2,6 +2,7 @@
 Author: Tobias Hofmann
 
 _The following steps are a documentation of the workflow for the processing and analysis of a UCE dataset, using the phyluce software package for data preparation and MPEST or mrbayes for species tree inference. The examples of the commands/outputs/config-files are case specific and have to be altered accordingly if used for a different dataset._  
+  
 _Ultraconserved elements (UCEs) are very conserved, short regions (100-200 bps), which are distributed across the genome. There are selected UCE-probe-sets for sequence capture available, specific for different, broadly defined organism groups (e.g. amniotes, fish, etc.), which contain several thousands of selected ultraconserved loci. Due to the very conserved nature of these short loci, they are very suitable candidates for sequence capture across a wide range of taxa. The phylogenetic information lies in the flanking regions of the ultraconserved core-regions, which can be amplified by sequence capture together with the core sequence._  
 _For more information about UCEs see [http://ultraconserved.org/](http://ultraconserved.org/)._  
 _This manual is to be seen as a documented workflow, which was created based on the information given on the github page of the phyluce developers (see [https://github.com/faircloth-lab/phyluce](https://github.com/faircloth-lab/phyluce))._
