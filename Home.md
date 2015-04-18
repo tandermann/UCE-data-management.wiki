@@ -5,7 +5,7 @@ _The following steps are a documentation of the workflow for the processing and 
   
 _Ultraconserved elements (UCEs) are very conserved, short regions (100-200 bps), which are distributed across the genome. There are selected UCE-probe-sets for sequence capture available, specific for different, broadly defined organism groups (e.g. amniotes, fish, etc.), which contain several thousands of selected ultraconserved loci. Due to the very conserved nature of these short loci, they are very suitable candidates for sequence capture across a wide range of taxa. The phylogenetic information lies in the flanking regions of the ultraconserved core-regions, which can be amplified by sequence capture together with the core sequence._  
 _For more information about UCEs see [http://ultraconserved.org/](http://ultraconserved.org/)._  
-_This manual is to be seen as a documented workflow, which was created based on the information given on the github page of the phyluce developers (see [https://github.com/faircloth-lab/phyluce](https://github.com/faircloth-lab/phyluce))._
+_This manual is to be seen as a documented workflow, which is largely based on the information given on the github page of the phyluce developers (see [https://github.com/faircloth-lab/phyluce](https://github.com/faircloth-lab/phyluce))._
 ***  
 For the processing of the UCE data with the phyluce software package it is crucial to set /usr/local/anaconda/bin as your working directory . You do this by replacing the "export PATH="...." line in your local ~/.bashrc file with the following:  
 
