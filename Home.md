@@ -7,7 +7,7 @@ _Ultraconserved elements (UCEs) are very conserved, short regions (100-200 bps),
   
 _This manual is to be seen as a documented workflow, which is largely based on the information given on the github page of the phyluce developers (see [https://github.com/faircloth-lab/phyluce](https://github.com/faircloth-lab/phyluce))._
 ***  
-_After successfully installing the phyluce software package on your local machine or server, it is crucial to set /usr/local/anaconda/bin as your working directory. You do this by replacing the "export PATH="...." line in your local ~/.bashrc file with the following: _ 
+_After successfully installing the phyluce software package on your local machine or server, it is crucial to set /usr/local/anaconda/bin as your working directory. You do this by replacing the "export PATH="...." line in your local ~/.bashrc file with the following:_  
 
 `export PATH="/usr/local/anaconda/bin:/usr/local/anaconda/jar:$PATH:/usr/local/bin"`
 
