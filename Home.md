@@ -335,9 +335,32 @@ We can now use a for loop to run each control file separately in mpest:
   
 The resulting 1000 trees can be loaded in treeannotator and joined into one consensus tree, with the bootstrap support as node-labels.
 
-###Analysing UCE data with MrBayes
+## 8.Analysing UCE data with MrBayes
+  
 In order to run your UCE data set in a Bayesian framework (in this case with MrBayes) you will need to format your UCE-alignments specifically for MrBayes. For this you need to use the program format_nexus_files_for_mrbayes.py which is part of the phyluce package. Unfortunately this script has an error in it's current version (I contacted the developers about it, it will soon be fixed). To still get it to run you need to edit the script yourself (no worries it is not too difficult, just follow the instructions).  
-First you need to copy the script format_nexus_files_for_mrbayes.py to your home directory to be able to edit it (you find the script in /usr/local/anaconda/bin/format_nexus_files_for_mrbayes.py , otherwise search for it with `$ which format_nexus_files_for_mrbayes.py`). In the beginning of the script find in the "def get_args" block the first line saying "parser.add_argument". In the line underneath (that is line 28) change "--alignment" with "--aligns". Then save the edited script in your local folder, containing your output_models.txt file from the cloudforest output (see above) and a folder containing your nexus alignments. Make sure your nexus files end with .nex instead of .nexus (in case you need to change the file ending use the replace function ($ replace .nexus .nex *.nexus). Then launch the command below:  
+First you need to copy the script "format_nexus_files_for_mrbayes.py" to your home directory to be able to edit it. You'll find the script in  
+`/usr/local/anaconda/bin/format_nexus_files_for_mrbayes.py`  
+otherwise search for it with  
+`$ which format_nexus_files_for_mrbayes.py`  
+In the beginning of the script find in the "def get_args" block the first line saying "parser.add_argument". In the line underneath (that is line 28) change "--alignment" with "--aligns". Then save the edited script in your local folder, containing your output_models.txt file from the cloudforest output (see above) and a folder containing your nexus alignments. Make sure your nexus files end with .nex instead of .nexus (in case you need to change the file ending use the replace function ($ replace .nexus .nex *.nexus). Then launch the command below:  
 `$ ./format_nexus_files_for_mrbayes.py --aligns ./nexus_alignments/ --models ./output_models.txt --output ./mrbayes.nexus --interleave --unlink`  
 The output file mrbayes.nex can now be used in MrBayes.
 
+## 9. Summary Statistics
+  
+To get a graphic overview of how much of the flanking regions could be recovered and how big the variability of the bases is across the different UCE loci and flanking regions you need to run your alignments through get_smilogram_from_alignments.py (in the phyluce package).  
+  
+The command syntax has to look like this:  
+  
+`$ get_smilogram_from_alignments.py path/to/your/alignments/folder output_prefix --input-format nexus --smilogram`
+  
+The results are printed into a sql file but all necessary information is also printed into a .csv documents.
+To visualize the results load the .csv document into R and download the package "ggplot2" in order to plot the data. This can be archived with the code below (in R).  
+
+`setwd("C:\\path\\to\\your\working\\directory\\cotaining\\csv_file")`  
+`install.packages(ggplot2)`  
+`library(ggplot2)`  
+`data<-read.csv(dir())`  
+`pdf("uce_variability_by_distance_from_center.pdf")`  
+`qplot(distance_from_center,freq, data=data)`  
+`dev.off(which=dev.cur())`  
