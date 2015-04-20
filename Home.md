@@ -83,7 +83,7 @@ Note: It might happen that this command will work just fine and you see no error
   
 If you find that some of the files return the error message "unexpected end of file" or have other problems with the gunzip command, try to run these files separately through the illumiprocessor (instead of the complete dataset at once), this usually solves the problem.  
   
-## 3. Mapping
+## 3. Assembly
 
 The mapping can be done with different programs (documentation: https://github.com/faircloth-lab/phyluce/blob/master/docs/assembly.rst), which are all part of the phyluce package (assemblo_velvet, assemblo_abyss and assemblo_trinity). All three programs work very similarly. You need to create a configuration file first (assembly.conf) which is the same for all three programs and contains the information of the sample ID and the path to the respective file-folder (see example below), which is containing the trimmed files resulting from the above steps.  
 ***  
@@ -111,7 +111,7 @@ Then, from node0, run the following command (in this case we are using assemblo_
 Note: If the command doesn't work you should check if you are running the program from the correct location. assemblo_abyss.py and its dependencies work on Albiorix best from node0. Talk to Mats Töpel to fix the correct path in your .bashrc file. If the error message says something like "unexpected ending of file", a problem might have occurred in the previous trimming step (see note at end of previous chapter "2. Adapter and quality trimming").  
 Assemblo_abyss replaces degenerate bases in the reads (symbols like N etc. which can stand for multiple alternative bases) with random nucleotides, since these symbols cause problems in further steps. The resulting final file is saved as contigs.fasta. The unmodified file, containing the original degenerate symbols is stored as out_k35-contigs-velvet.fa.  
   
-## 4. UCE processing  
+## 4. Mapping contigs against UCE set  
   
 Download the reference fasta (probe order file). The correctly modified version of this file should be downloaded with the following command (check which probe set was used, in this example we download the 2,5k amniotes set):  
   
