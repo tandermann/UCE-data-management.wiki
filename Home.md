@@ -1,7 +1,7 @@
 # How to prepare and analyze UCE data - from raw data to phylogenetic inference
 Author: Tobias Hofmann
 
-_The following steps are a documentation of the workflow for the processing and analysis of a UCE dataset, using the phyluce software package for data preparation and MPEST or mrbayes for species tree inference. The examples of the commands/outputs/config-files are case specific and have to be altered accordingly if used for a different dataset._  
+_The following steps are a documentation of the workflow for the processing and analysis of a UCE dataset, using the phyluce software package for data preparation and MPEST or mrbayes for species tree inference. The examples of the commands/outputs/config-files are case specific and have to be altered accordingly if used for a different dataset. Some of the example commands and explanations are specific for the Gothenburg University cluster "Albiorix" but work of course with few path-alterations as well on other clusters or personal machines._  
   
 _Ultraconserved elements (UCEs) are very conserved, short regions (100-200 bps), which are distributed across the genome. There are selected UCE-probe-sets for sequence capture available, specific for different, broadly defined organism groups (e.g. amniotes, fish, etc.), which contain several thousands of selected ultraconserved loci. Due to the very conserved nature of these short loci, they are very suitable candidates for sequence capture across a wide range of taxa. The phylogenetic information lies in the flanking regions of the ultraconserved core-regions, which can be amplified by sequence capture together with the core sequence. For more information about UCEs see [http://ultraconserved.org/](http://ultraconserved.org/)._  
   
@@ -108,7 +108,7 @@ Then, from node0, run the following command (in this case we are using assemblo_
 
 `$ python /usr/local/anaconda/bin/assemblo_abyss.py --config assembly.conf --output assembly --kmer 35 --subfolder split-adapter-quality-trimmed/ --cores 12 --clean --log-path log`  
   
-Note: If the command doesn't work you should check if you are running the program from the correct location. assemblo_abyss.py and its dependencies work on Albiorix best from node0. Talk to Mats Töpel to fix the correct path in your .bashrc file. If the error message says something like "unexpected ending of file", a problem might have occurred in the previous trimming step (see note at end of previous chapter "2. Adapter and quality trimming").  
+Note: If the command doesn't work you should check if you are running the program from the correct location. assemblo_abyss.py and its dependencies work on Albiorix best from node0. If the error message says something like "unexpected ending of file", a problem might have occurred in the previous trimming step (see note at end of previous chapter "2. Adapter and quality trimming").  
 Assemblo_abyss replaces degenerate bases in the reads (symbols like N etc. which can stand for multiple alternative bases) with random nucleotides, since these symbols cause problems in further steps. The resulting final file is saved as contigs.fasta. The unmodified file, containing the original degenerate symbols is stored as out_k35-contigs-velvet.fa.  
   
 ## 4. Mapping contigs against UCE set  
