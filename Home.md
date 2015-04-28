@@ -225,7 +225,7 @@ In the output folder (cloudforest/) you'll find the file "genetrees.tre" which c
   
 You can also create bootstrap replicates using cloudforest. The following command creates 1000 bootstrap replicates for each UCE locus:  
   
-`$ python cloudforest_mpi.py /home/tobias/NGS_data/data/uce-clean/assembly/mapped_uce/dataset/phylip/ /home/tobias/NGS_data/data/uce-clean/assembly/mapped_uce/dataset/cloudforest/cloudforest_bootstrap bootstraps binaries/PhyML3linux64 --parallelism multiprocessing --cores 8 --bootreps 1000 --genetrees /home/tobias/NGS_data/data/uce-clean/assembly/mapped_uce/dataset/cloudforest/genetree.tre `  
+`$ python cloudforest_mpi.py /home/tobias/NGS_data/data/uce-clean/assembly/mapped_uce/dataset/phylip/ /home/tobias/NGS_data/data/uce-clean/assembly/mapped_uce/dataset/cloudforest/cloudforest_bootstrap bootstraps binaries/PhyML3linux64 --parallelism multiprocessing --cores 8 --bootreps 1000 --genetrees /home/tobias/NGS_data/data/uce-clean/assembly/mapped_uce/dataset/cloudforest/genetrees.tre `  
   
 ## 7. MPEST  
   
