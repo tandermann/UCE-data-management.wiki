@@ -327,7 +327,7 @@ etc...
 ***  
 And ready is your control-file block. Now split the block with the split command (split after 16 lines):  
   
-`$ split -a 3 -d -l 16 control_file_block.txt control`  
+`$ split -a 3 -d -l 15 control_file_block.txt control`  
   
 We can now use a for loop to run each control file separately in mpest:  
   
