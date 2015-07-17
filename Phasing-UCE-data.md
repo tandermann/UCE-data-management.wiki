@@ -11,14 +11,22 @@ These separate files are the new templates for the mapping of the raw reads. The
 After mapping and phasing the UCEs for all samples, extract the *.allele.0.fasta and *.allele.1.fasta files from the results folder of each sample and copy them all into one joined folder. Now join all these files into one fasta file:  
 `cat *.allele.*.fasta > joined.fasta`  
 The file joined.fasta containes the consensus sequences of both alleles for each sample/uce. This file needs to be edited before alignment:  
-`[tobias@compute-0-7 alignment]$ sed -i -e 's/[ywrksmn]/?/g' joined.fasta  `  
-`[tobias@compute-0-7 alignment]$ sed -i -e 's/[YWRKSMN]/?/g' joined.fasta  `  
-`[tobias@compute-0-7 alignment]$ sed -i 's/a/A/g' joined.fasta  `  
-`[tobias@compute-0-7 alignment]$ sed -i 's/t/T/g' joined.fasta  `  
-`[tobias@compute-0-7 alignment]$ sed -i 's/c/C/g' joined.fasta  `  
-`[tobias@compute-0-7 alignment]$ sed -i 's/g/G/g' joined.fasta  `  
-`[tobias@compute-0-7 alignment]$ sed -i 's/uCe/uce/g' joined.fasta  `  
-`[tobias@compute-0-7 alignment]$ sed -i -e 's/\(uce-[0-9]*\).*/& |\1/' joined.fasta  `  
+`[tobias@compute-0-7 alignment]$ sed -i -e 's/[ywrksmn]/?/g' joined.fasta`  
+  
+`[tobias@compute-0-7 alignment]$ sed -i -e 's/[YWRKSMN]/?/g' joined.fasta`  
+  
+`[tobias@compute-0-7 alignment]$ sed -i 's/a/A/g' joined.fasta`  
+  
+`[tobias@compute-0-7 alignment]$ sed -i 's/t/T/g' joined.fasta`  
+  
+`[tobias@compute-0-7 alignment]$ sed -i 's/c/C/g' joined.fasta`  
+  
+`[tobias@compute-0-7 alignment]$ sed -i 's/g/G/g' joined.fasta`  
+  
+`[tobias@compute-0-7 alignment]$ sed -i 's/uCe/uce/g' joined.fasta`  
+  
+`[tobias@compute-0-7 alignment]$ sed -i -e 's/\(uce-[0-9]*\).*/& |\1/' joined.fasta`  
+  
 Then start the alignment with:  
 `[tobias@compute-0-7 alignment]$ seqcap_align_2.py --fasta joined.fasta --output alignment/fasta/ --taxa 20 --aligner mafft --output-format fasta --cores 8`  
 
