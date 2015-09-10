@@ -231,7 +231,11 @@ You can also create bootstrap replicates using cloudforest. The following comman
   
 ### Running the simple dataset in MPEST (no bootstrap)  
   
-The genetrees in the genetrees.tre file from cloudforest need to be formatted before using the data for MPEST. This is done by removing all the information around the actual tree (e.g. tree 'chrm=uce-6496,model=HKY' = [&U]) and the branchlength information, as branchlengths are not considered by mpest anyway and can cause complications. These changes can be done easily with the replace function in a texteditor or the sed or perl command. The edited trees have to be rooted. This can be done on the following webpage:  
+The genetrees in the genetrees.tre file from cloudforest need to be formatted before using the data for MPEST. This is done by removing all the information around the actual tree (e.g. tree 'chrm=uce-6496,model=HKY' = [&U]) and the branchlength information, as branchlengths are not considered by mpest anyway and can cause complications. These changes can be done easily with the replace function in a texteditor or the sed or perl command.
+These commands should work in most cases:
+`sed -i -e 's/\(tree \)'.*' \= \[\&U\] /\1/g' genetrees.tre`
+`sed -e 's/:\?[0-9]\.[0-9]*//g' genetrees.tre`
+The edited trees have to be rooted. This can be done on the following webpage:  
 http://bioinformatics.publichealth.uga.edu/SpeciesTreeAnalysis/RerootTree/unrooted2rooted.php  
 Then you need to create a control file ("control") for MPEST in order to run the program. The control file contains information about which sequences are assigned to which taxon and how many gene trees you put in and how many iterations you want the program to run etc. For more information see the [MPEST](http://www.google.se/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&ved=0CCcQFjAB&url=http%3A%2F%2Fmp-est.googlecode.com%2Ffiles%2Fmanual_mpest_1.1.pdf&ei=TI7_VLvkMoTgyQPtooHAAg&usg=AFQjCNEpsMiQy8jK0m0NnfBgJ7ct_S8zJA&sig2=sIsMg93nkoO-pN-VQHWtKA&bvm=bv.87611401,d.bGQ&cad=rjt) manual. The control file should look e.g. like this:  
 ***
