@@ -235,7 +235,7 @@ The genetrees in the genetrees.tre file from cloudforest need to be formatted be
 These commands should work in most cases:  
   
 `sed -i -e 's/\(tree \)'.*' \= \[\&U\] /\1/g' genetrees.tre`  
-`sed -e 's/:\?[0-9]\.[0-9]*//g' genetrees.tre`  
+`sed -i -e 's/:\?[0-9]\.[0-9]*//g' genetrees.tre`  
   
 The edited trees have to be rooted. This can be done on the following webpage:  
 http://bioinformatics.publichealth.uga.edu/SpeciesTreeAnalysis/RerootTree/unrooted2rooted.php  
