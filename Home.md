@@ -14,7 +14,7 @@ _After successfully installing the phyluce software package on your local machin
 ## 1. Read count
 This command counts the lines in each fastq file:  
   
-`$ for i in data/*.gz; do echo $i; gunzip -c $i | wc -l; done`  
+`$ for i in *.gz; do echo $i; gunzip -c $i | wc -l; done`  
   
 To work with the outcome, you can print the results into a textfile (command from above > textfile.txt). Now import your file into excel to edit it in table format. Each read occupies 4 lines in the fastq file so the resulting number from the above command has to be divided by 4 to get the number of reads for each file.
 
