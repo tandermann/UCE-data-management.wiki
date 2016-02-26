@@ -213,7 +213,7 @@ The following command simply converts your alignments into phylip format which i
   
 `$ convert_one_align_to_another.py --alignments mafft_clean --output phylip/ --input-format nexus --output-format phylip --cores 8 --log-path log`  
   
-## 6. Preparation for analyses  
+## 6. Generating Gene Trees   
   
 The following command will produce genetrees for each locus and further estimate the substitution model for each locus. This requires the alignments to be in strict phylip format (convert with the previously mentioned command "convert_one_align_to_another.py into phylip). Run from the cloudforest directory  (/usr/local/git/CloudForest/cloudforest) the following command (change path destinations accordingly to your file structure):  
   
