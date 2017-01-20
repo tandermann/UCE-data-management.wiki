@@ -237,9 +237,19 @@ These commands should work in most cases:
 `sed -i -e 's/tree '.*' \= \[\&U\] //g' genetrees.tre`  
 `sed -i -e 's/:\?[0-9]\.[0-9]*//g' genetrees.tre`  
   
-The edited trees have to be rooted. This can be done on the following webpage:  
+Now the trees have to be rooted (required by MPEST).  
+You can rather easily root your tree-files by using an R-script that is deposited on this Github page [root_trees.r](https://github.com/tobiashofmann88/UCE-data-management/blob/master/root_trees.r).  
+  
+You run this script by using the following command structure:  
+  
+`Rscript ./root_trees.r -o Florisuga ../data/topaza_trees/genetrees.tre`  
+  
+with "Florisuga" being the outgroup in this example and the last argument is simply the path to your genetrees file.  
+  
+If for some reason this script is not working for you, you can also root your trees on the following webpage:  
 http://bioinformatics.publichealth.uga.edu/SpeciesTreeAnalysis/RerootTree/unrooted2rooted.php  
-Then you need to create a control file ("control") for MPEST in order to run the program. The control file contains information about which sequences are assigned to which taxon and how many gene trees you put in and how many iterations you want the program to run etc. For more information see the [MPEST](http://www.google.se/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&ved=0CCcQFjAB&url=http%3A%2F%2Fmp-est.googlecode.com%2Ffiles%2Fmanual_mpest_1.1.pdf&ei=TI7_VLvkMoTgyQPtooHAAg&usg=AFQjCNEpsMiQy8jK0m0NnfBgJ7ct_S8zJA&sig2=sIsMg93nkoO-pN-VQHWtKA&bvm=bv.87611401,d.bGQ&cad=rjt) manual. The control file should look e.g. like this:  
+  
+The next step is to create a control file ("control") for MPEST in order to run the program. The control file contains information about which sequences are assigned to which taxon and how many gene trees you put in and how many iterations you want the program to run etc. For more information see the [MPEST](http://www.google.se/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&ved=0CCcQFjAB&url=http%3A%2F%2Fmp-est.googlecode.com%2Ffiles%2Fmanual_mpest_1.1.pdf&ei=TI7_VLvkMoTgyQPtooHAAg&usg=AFQjCNEpsMiQy8jK0m0NnfBgJ7ct_S8zJA&sig2=sIsMg93nkoO-pN-VQHWtKA&bvm=bv.87611401,d.bGQ&cad=rjt) manual. The control file should look e.g. like this:  
 ***
 genetrees_rooted.tree  
 0  
@@ -264,7 +274,8 @@ Now, run mpest:
   
 ### Running the bootstrap dataset in MPEST  
   
-First you need to split the bootstrap file, which in this example contains all the 824 UCE loci that could be assembled for all samples and the 1000 bootstrap replicates for each locus (in total 824,000 trees!). Make sure all trees are rooted and remove the branchlength from the trees (as mpest isn't using this information anyways and for some reason it can cause troubles sometimes). Rooting the genetrees can be done on the above mentioned webpage but the results are printed to the webpage terminal, and in this case the output contains simply too much information to copy it into a texteditor. Therefore you should directly save the webpage output to a text file using the terminal with this command:  
+First you need to split the bootstrap file, which in this example contains all the 824 UCE loci that could be assembled for all samples and the 1000 bootstrap replicates for each locus (in total 824,000 trees!). Make sure to remove the branchlength from all of your trees (as MPEST isn't using this information anyways and for some reason it can cause troubles sometimes). Do this just as in the instructions above for the simple dataset and don't forget to then root your trees.  
+Rooting the genetrees can be done as written above by using the [R-script](https://github.com/tobiashofmann88/UCE-data-management/blob/master/root_trees.r) or through the [webpage](http://bioinformatics.publichealth.uga.edu/SpeciesTreeAnalysis/RerootTree/unrooted2rooted.php) mentioned above. If you decide to use the webpage, be aware that the output, which is printed to the webpage terminal may be too big to copy it into the working memory and then paste into an text-editor. Therefore you should not copy it but directly download the webpage output to a text file using the terminal with this command:  
   
 `$ curl http://www.link.com > rooted_bootstrap_genetree.tree`  
   
